@@ -56,6 +56,7 @@ td.p.d{color:var(--red)}
 .pt{font-weight:800;text-align:right}.pt.up{color:var(--blue)}.pt.dn{color:var(--red)}
 .add{margin-top:18px}
 .add form{background:transparent;padding:0;border:0}
+.q{margin-bottom:12px}.q input{width:100%}.none{color:var(--mute)}
 .note{color:var(--mute);font-size:13px;margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
 </style>
 </head>
@@ -79,7 +80,9 @@ td.p.d{color:var(--red)}
   <div class="grid">
     <section>
       <h2>궁합 순위</h2>
+      <label class="q">이름·회사·종목으로 찾기 <input id="q" type="search" placeholder="예: 엔비디아, NVDA, 머스크" autocomplete="off"></label>
       <ol id="list"></ol>
+      <p id="none" class="none" hidden>찾는 CEO가 없어요. 아래에서 직접 추가할 수 있어요.</p>
       <div class="add">
         <form id="af">
           <label>다른 사람 추가: 이름 <input id="an" placeholder="예: 홍길동" required></label>
@@ -102,11 +105,11 @@ const EN=['목','화','토','금','수'];
 const gE=i=>Math.floor(i/2), zE=[4,2,0,0,2,1,1,2,3,3,2,4];
 const J={1:6,2:4,3:6,4:5,5:6,6:6,7:7,8:8,9:8,10:8,11:7,12:7};
 const CEOS=[
- ['젠슨 황','엔비디아','1963-02-17'],['일론 머스크','테슬라','1971-06-28'],['리사 수','AMD','1969-11-07'],
- ['사티아 나델라','마이크로소프트','1967-08-19'],['팀 쿡','애플','1960-11-01'],['마크 저커버그','메타','1984-05-14'],
- ['순다르 피차이','알파벳','1972-06-10'],['제프 베이조스','아마존 창업자','1964-01-12'],['앤디 재시','아마존','1968-01-13'],
- ['래리 엘리슨','오라클 창업자','1944-08-17'],['워런 버핏','버크셔 해서웨이','1930-08-30'],['손정의','소프트뱅크','1957-08-11'],
- ['이재용','삼성전자','1968-06-23'],['최태원','SK하이닉스','1960-12-03']];
+ ['젠슨 황','엔비디아','1963-02-17','NVDA Jensen Huang nvidia'],['일론 머스크','테슬라','1971-06-28','TSLA Elon Musk tesla 머스크'],['리사 수','AMD','1969-11-07','AMD Lisa Su'],
+ ['사티아 나델라','마이크로소프트','1967-08-19','MSFT Satya Nadella microsoft 마소'],['팀 쿡','애플','1960-11-01','AAPL Tim Cook apple'],['마크 저커버그','메타','1984-05-14','META Mark Zuckerberg 페이스북 facebook'],
+ ['순다르 피차이','알파벳','1972-06-10','GOOGL GOOG Sundar Pichai google 구글'],['제프 베이조스','아마존 창업자','1964-01-12','AMZN Jeff Bezos amazon'],['앤디 재시','아마존','1968-01-13','AMZN Andy Jassy amazon'],
+ ['래리 엘리슨','오라클 창업자','1944-08-17','ORCL Larry Ellison oracle'],['워런 버핏','버크셔 해서웨이','1930-08-30','BRK Warren Buffett berkshire 버크셔'],['손정의','소프트뱅크','1957-08-11','9984 Masayoshi Son softbank'],
+ ['이재용','삼성전자','1968-06-23','005930 삼성 samsung'],['최태원','SK하이닉스','1960-12-03','000660 SK hynix 하이닉스']];
 let extra=[];try{extra=JSON.parse(localStorage.getItem('gh_extra')||'[]')}catch(e){}
 
 function saju(s){
@@ -167,12 +170,16 @@ function run(){
   ME=saju(v);
   const n=need(ME);
   document.getElementById('me').innerHTML=`내 사주 <b>${txt(ME.y)} ${txt(ME.m)} ${txt(ME.d)}</b> · 일간 ${G[ME.d[0]]}${EN[gE(ME.d[0])]} · ${n.strong?'신강':'신약'} · 필요한 기운 ${n.grp.map(i=>EN[i]).join('·')}`;
-  ROWS=[...CEOS,...extra].map(([nm,co,bd])=>{const S=saju(bd);return {nm,co,bd,S,...score(ME,S)}}).sort((a,b)=>b.s-a.s);
+  ROWS=[...CEOS,...extra].map(([nm,co,bd,k])=>{const S=saju(bd);return {nm,co,bd,k:k||'',S,...score(ME,S)}}).sort((a,b)=>b.s-a.s);
   sel=0;draw();
 }
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function draw(){
-  document.getElementById('list').innerHTML=ROWS.map((x,i)=>`<li><button data-i="${i}" aria-pressed="${i===sel}"><span class="rk">${i+1}</span><span><span class="nm">${esc(x.nm)}</span><span class="co">${esc(x.co)}</span><div class="bar"><i style="width:${x.s}%"></i></div></span><span class="sc">${x.s}</span></button></li>`).join('');
+  const q=document.getElementById('q').value.trim().toLowerCase().replace(/\s+/g,'');
+  const hit=x=>!q||(x.nm+x.co+x.k).toLowerCase().replace(/\s+/g,'').includes(q);
+  if(q&&!hit(ROWS[sel])){const f=ROWS.findIndex(hit);if(f>=0)sel=f}
+  document.getElementById('none').hidden=ROWS.some(hit);
+  document.getElementById('list').innerHTML=ROWS.map((x,i)=>!hit(x)?'':`<li><button data-i="${i}" aria-pressed="${i===sel}"><span class="rk">${i+1}</span><span><span class="nm">${esc(x.nm)}</span><span class="co">${esc(x.co)}</span><div class="bar"><i style="width:${x.s}%"></i></div></span><span class="sc">${x.s}</span></button></li>`).join('');
   const x=ROWS[sel];if(!x)return;
   document.getElementById('detail').innerHTML=`<div class="big">${x.s}</div><div class="verdict">${esc(x.nm)} · ${verdict(x.s)}</div>
   <div class="tw"><table><tr><th></th><th>년</th><th>월</th><th>일</th></tr>
@@ -182,6 +189,7 @@ function draw(){
   <p style="color:var(--mute);font-size:13px;margin:12px 0 0">${esc(x.bd)} 생 · 기본 50점에서 더하고 뺌</p>`;
 }
 document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){sel=+b.dataset.i;draw()}});
+document.getElementById('q').addEventListener('input',draw);
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();run()});
 document.getElementById('af').addEventListener('submit',e=>{e.preventDefault();
   const nm=document.getElementById('an').value.trim(),co=document.getElementById('ac').value.trim(),bd=document.getElementById('ad').value;
