@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CEO 사주 궁합</title>
+<meta name="description" content="생년월일을 넣으면 젠슨 황, 일론 머스크, 워런 버핏 등 유명 CEO와의 사주 궁합 점수를 순위로 보여 줘요.">
+<meta property="og:title" content="CEO 사주 궁합">
+<meta property="og:description" content="내 생일로 보는 엔비디아·테슬라·애플 CEO와의 궁합 순위">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ecdc,#17130f);--card:light-dark(#fbf6ea,#211b15);--ink:light-dark(#1d1915,#efe6d4);--mute:light-dark(#6d6255,#a99a85);--line:light-dark(#d9ccb2,#3a3128);--red:light-dark(#b3241b,#e0574b);--blue:light-dark(#1f4e79,#7fb0dc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font:700 clamp(32px,6vw,52px)/1.05 "Gowun Batang",serif;margin:0 0 8px}
+h2{font:700 24px/1.2 "Gowun Batang",serif;margin:0 0 12px}
+.lead{color:var(--mute);margin:0 0 20px;max-width:62ch}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
+.seal{width:84px;height:84px;border:3px solid var(--red);color:var(--red);border-radius:10px;display:grid;place-items:center;font:700 26px/1 "Gowun Batang",serif;transform:rotate(-6deg);writing-mode:vertical-rl;letter-spacing:4px}
+form{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+input,select,button{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
+button{background:var(--ink);color:var(--bg);border:0;font-weight:600;cursor:pointer;padding:0 18px}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.me{margin:14px 0 0;color:var(--mute);font-size:15px}
+.me b{color:var(--ink);font-family:"Gowun Batang",serif;font-size:20px;letter-spacing:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;margin-top:24px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}.seal{display:none}}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+li button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:2.2em minmax(0,1fr) 3em;gap:10px;align-items:center;width:100%;padding:10px 12px;border-radius:10px;cursor:pointer;min-height:52px}
+li button:hover,li button[aria-pressed=true]{background:var(--card);outline:1px solid var(--line)}
+li button:focus-visible{outline:3px solid var(--red)}
+.rk{font:700 18px "Gowun Batang",serif;color:var(--mute);text-align:center}
+.nm{font-weight:600}.co{color:var(--mute);font-size:13px;margin-left:6px;font-weight:400}
+.bar{height:8px;background:var(--line);border-radius:4px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:4px}
+li:nth-child(-n+3) .bar i{background:var(--red)}
+.sc{font:700 22px "Gowun Batang",serif;text-align:right}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;align-self:start;position:sticky;top:12px}
+.big{font:700 64px/1 "Gowun Batang",serif;color:var(--red)}
+.verdict{font:700 20px/1.3 "Gowun Batang",serif;margin:6px 0 14px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-bottom:14px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center}
+th{color:var(--mute);font-weight:400}
+td.p{font:700 20px "Gowun Batang",serif;letter-spacing:2px}
+td.p.d{color:var(--red)}
+.rs{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:15px}
+.rs li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px}
+.pt{font-weight:800;text-align:right}.pt.up{color:var(--blue)}.pt.dn{color:var(--red)}
+.add{margin-top:18px}
+.add form{background:transparent;padding:0;border:0}
+.note{color:var(--mute);font-size:13px;margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+
+<div class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>CEO 사주 궁합</h1>
+      <p class="lead">생년월일을 넣으면 일주(日柱)끼리의 합·충과 서로의 용신을 따져, 유명 기업 CEO와의 궁합을 점수로 매겨요. 재미로 보는 계산이에요.</p>
+    </div>
+    <div class="seal" aria-hidden="true">宮合</div>
+  </div>
+  <form id="f">
+    <label>내 생년월일 (처음 값은 예시) <input id="bd" type="date" value="1990-01-01" required></label>
+    <label>성별 <select id="sx"><option value="1">남</option><option value="0">여</option></select></label>
+    <button>궁합 보기</button>
+  </form>
+  <p class="me" id="me"></p>
+
+  <div class="grid">
+    <section>
+      <h2>궁합 순위</h2>
+      <ol id="list"></ol>
+      <div class="add">
+        <form id="af">
+          <label>다른 사람 추가: 이름 <input id="an" placeholder="예: 홍길동" required></label>
+          <label>회사 <input id="ac" placeholder="예: 삼성" ></label>
+          <label>생년월일 <input id="ad" type="date" required></label>
+          <button class="ghost">추가</button>
+        </form>
+      </div>
+    </section>
+    <aside class="panel" id="detail" aria-live="polite"></aside>
+  </div>
+
+  <p class="note">절기는 날짜 기준 근사값이라 절기 당일 전후 하루는 월주가 다를 수 있어요. 태어난 시간은 반영하지 않아요. CEO와 회사는 공개된 생년월일 기준이며, 직함은 바뀌었을 수 있어요.</p>
+</div></div>
+
+<script>
+{
+const G='甲乙丙丁戊己庚辛壬癸',Z='子丑寅卯辰巳午未申酉戌亥';
+const EN=['목','화','토','금','수'];
+const gE=i=>Math.floor(i/2), zE=[4,2,0,0,2,1,1,2,3,3,2,4];
+const J={1:6,2:4,3:6,4:5,5:6,6:6,7:7,8:8,9:8,10:8,11:7,12:7};
+const CEOS=[
+ ['젠슨 황','엔비디아','1963-02-17'],['일론 머스크','테슬라','1971-06-28'],['리사 수','AMD','1969-11-07'],
+ ['사티아 나델라','마이크로소프트','1967-08-19'],['팀 쿡','애플','1960-11-01'],['마크 저커버그','메타','1984-05-14'],
+ ['순다르 피차이','알파벳','1972-06-10'],['제프 베이조스','아마존 창업자','1964-01-12'],['앤디 재시','아마존','1968-01-13'],
+ ['래리 엘리슨','오라클 창업자','1944-08-17'],['워런 버핏','버크셔 해서웨이','1930-08-30'],['손정의','소프트뱅크','1957-08-11'],
+ ['이재용','삼성전자','1968-06-23'],['최태원','SK하이닉스','1960-12-03']];
+let extra=[];try{extra=JSON.parse(localStorage.getItem('gh_extra')||'[]')}catch(e){}
+
+function saju(s){
+  const [y,m,d]=s.split('-').map(Number);
+  const yy=(m<2||(m===2&&d<4))?y-1:y, yi=((yy-4)%60+60)%60;
+  let mm=d>=J[m]?m:m-1; if(mm===0)mm=12;
+  const mz=mm%12, first=[2,4,6,8,0][yi%10%5], ms=(first+((mz-2+12)%12))%10;
+  const days=Math.round((Date.UTC(y,m-1,d)-Date.UTC(1900,0,1))/864e5), di=((10+days)%60+60)%60;
+  return {y:[yi%10,yi%12],m:[ms,mz],d:[di%10,di%12]};
+}
+const txt=p=>G[p[0]]+Z[p[1]];
+const rel=(a,b)=>{const k=((b-a)%5+5)%5;return ['비겁','식상','재성','관성','인성'][k]};
+
+function need(s){
+  const cnt=[0,0,0,0,0];
+  for(const p of [s.y,s.m,s.d]){cnt[gE(p[0])]++;cnt[zE[p[1]]]+=p===s.m?2:1}
+  const me=gE(s.d[0]), sup=cnt[me]+cnt[(me+4)%5], drain=cnt.reduce((a,b)=>a+b)-sup;
+  const strong=sup>=drain;
+  const grp=strong?[(me+1)%5,(me+2)%5,(me+3)%5]:[me,(me+4)%5];
+  return {strong,grp,cnt};
+}
+const LIU=['子丑','寅亥','卯戌','辰酉','巳申','午未'],HAI=['子未','丑午','寅巳','卯辰','申亥','酉戌'],
+ XING=['寅巳','巳申','寅申','丑戌','戌未','丑未','子卯'],SAN=['申子辰','亥卯未','寅午戌','巳酉丑'];
+const has=(arr,a,b)=>arr.some(p=>p===a+b||p===b+a);
+function branch(a,b){
+  const A=Z[a],B=Z[b];
+  if(has(LIU,A,B))return ['육합',1];
+  if(a!==b&&SAN.some(g=>g.includes(A)&&g.includes(B)))return ['삼합',2];
+  if((a-b+12)%12===6)return ['충',3];
+  if(has(XING,A,B)||(a===b&&'辰午酉亥'.includes(A)))return ['형',4];
+  if(has(HAI,A,B))return ['해',5];
+  if(a===b)return ['같은 지지',6];
+  return null;
+}
+function score(me,o){
+  const r=[];let s=50;
+  const a=me.d[0],b=o.d[0];
+  if((a%5)===(b%5)&&a!==b){r.push([20,`천간합 ${G[a]}${G[b]}: 첫눈에 끌리는 사이`])}
+  const N1=need(me),N2=need(o),e1=gE(a),e2=gE(b);
+  if(N1.grp.includes(e2))r.push([12,`상대(${EN[e2]})가 내게 필요한 기운`]);
+  if(N2.grp.includes(e1))r.push([12,`나(${EN[e1]})도 상대에게 필요한 기운`]);
+  const R=rel(e1,e2);
+  const RM={재성:[6,'상대는 나의 재성: 돈이 되는 관계'],인성:[8,'상대는 나의 인성: 나를 받쳐 주는 관계'],식상:[4,'상대는 나의 식상: 내가 잘 맞춰 주는 관계'],비겁:[2,'상대는 나의 비겁: 동료이자 경쟁자'],관성:[-4,'상대는 나의 관성: 나를 누르는 관계']};
+  r.push(RM[R]);
+  const db=branch(me.d[1],o.d[1]);
+  if(db){const pts={1:12,2:8,3:-12,4:-8,5:-5,6:3}[db[1]];r.push([pts,`일지 ${Z[me.d[1]]}·${Z[o.d[1]]} ${db[0]}`+(pts<0?': 가까울수록 부딪힘':': 속이 잘 맞음')])}
+  const yb=branch(me.y[1],o.y[1]);
+  if(yb&&[1,2,3].includes(yb[1])){const pts=yb[1]===3?-4:4;r.push([pts,`띠 ${Z[me.y[1]]}·${Z[o.y[1]]} ${yb[0]}`])}
+  for(const x of r)s+=x[0];
+  return {s:Math.max(5,Math.min(99,s)),r,R};
+}
+const verdict=s=>s>=85?'천생연분. 이 회사 주식은 마음 편히':s>=70?'잘 맞는 편. 믿고 갈 만한 상대':s>=55?'무난함. 규칙대로 가면 된다':s>=40?'애매함. 비중은 작게':'상극. 감으로 들어가지 말 것';
+
+let ME,ROWS=[],sel=0;
+function run(){
+  const v=document.getElementById('bd').value; if(!v)return;
+  try{localStorage.setItem('gh_bd',v)}catch(e){}
+  ME=saju(v);
+  const n=need(ME);
+  document.getElementById('me').innerHTML=`내 사주 <b>${txt(ME.y)} ${txt(ME.m)} ${txt(ME.d)}</b> · 일간 ${G[ME.d[0]]}${EN[gE(ME.d[0])]} · ${n.strong?'신강':'신약'} · 필요한 기운 ${n.grp.map(i=>EN[i]).join('·')}`;
+  ROWS=[...CEOS,...extra].map(([nm,co,bd])=>{const S=saju(bd);return {nm,co,bd,S,...score(ME,S)}}).sort((a,b)=>b.s-a.s);
+  sel=0;draw();
+}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function draw(){
+  document.getElementById('list').innerHTML=ROWS.map((x,i)=>`<li><button data-i="${i}" aria-pressed="${i===sel}"><span class="rk">${i+1}</span><span><span class="nm">${esc(x.nm)}</span><span class="co">${esc(x.co)}</span><div class="bar"><i style="width:${x.s}%"></i></div></span><span class="sc">${x.s}</span></button></li>`).join('');
+  const x=ROWS[sel];if(!x)return;
+  document.getElementById('detail').innerHTML=`<div class="big">${x.s}</div><div class="verdict">${esc(x.nm)} · ${verdict(x.s)}</div>
+  <div class="tw"><table><tr><th></th><th>년</th><th>월</th><th>일</th></tr>
+  <tr><th>나</th><td class="p">${txt(ME.y)}</td><td class="p">${txt(ME.m)}</td><td class="p d">${txt(ME.d)}</td></tr>
+  <tr><th>${esc(x.nm)}</th><td class="p">${txt(x.S.y)}</td><td class="p">${txt(x.S.m)}</td><td class="p d">${txt(x.S.d)}</td></tr></table></div>
+  <ul class="rs">${x.r.map(([p,t])=>`<li><span class="pt ${p>0?'up':p<0?'dn':''}">${p>0?'+':''}${p}</span><span>${esc(t)}</span></li>`).join('')}</ul>
+  <p style="color:var(--mute);font-size:13px;margin:12px 0 0">${esc(x.bd)} 생 · 기본 50점에서 더하고 뺌</p>`;
+}
+document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){sel=+b.dataset.i;draw()}});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();run()});
+document.getElementById('af').addEventListener('submit',e=>{e.preventDefault();
+  const nm=document.getElementById('an').value.trim(),co=document.getElementById('ac').value.trim(),bd=document.getElementById('ad').value;
+  if(!nm||!bd)return; extra.push([nm,co||'직접 추가',bd]);try{localStorage.setItem('gh_extra',JSON.stringify(extra))}catch(e){}
+  e.target.reset();run();sel=ROWS.findIndex(r=>r.nm===nm);draw()});
+try{const v=localStorage.getItem('gh_bd');if(v)document.getElementById('bd').value=v}catch(e){}
+run();
+}
+</script>
+
+</body>
+</html>
